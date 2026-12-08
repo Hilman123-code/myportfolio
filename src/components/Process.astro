@@ -1,0 +1,23 @@
+---
+import { site } from "../data/portfolio";
+import Icon from "./Icon.astro";
+---
+<section class="bg-ink text-white">
+  <div class="mx-auto max-w-6xl px-6 py-20 md:py-24">
+    <p class="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-gold">Work Process</p>
+    <h2 class="font-display text-3xl font-bold md:text-4xl">How I Work</h2>
+
+    <div class="mt-14 grid gap-8 md:grid-cols-4">
+      {site.process.map((p, idx) => (
+        <div class="relative text-center">
+          <span class="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-ink-soft text-gold ring-1 ring-ink-line">
+            <Icon name={p.icon} class="h-7 w-7" />
+          </span>
+          <span class="mt-2 block font-display text-xs font-bold text-gold">0{idx + 1}</span>
+          <h3 class="mt-1 font-display text-lg font-bold text-white">{p.title}</h3>
+          <p class="mx-auto mt-2 max-w-[14rem] text-sm text-slate-400">{p.desc}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,62 @@
+---
+import { site } from "../data/portfolio";
+import Icon from "./Icon.astro";
+const socials = [
+  { name: "github", href: site.socials.github },
+  { name: "linkedin", href: site.socials.linkedin },
+  { name: "twitter", href: site.socials.twitter },
+  { name: "instagram", href: site.socials.instagram },
+];
+---
+<section id="home" class="relative overflow-hidden bg-white">
+  <div class="pointer-events-none absolute -right-40 -top-40 h-96 w-96 rounded-full bg-gold/10 blur-3xl"></div>
+  <div class="mx-auto grid max-w-6xl items-center gap-12 px-6 py-20 md:py-28 lg:grid-cols-2">
+    <!-- Left: text -->
+    <div>
+      <p class="mb-5 text-xs font-semibold uppercase tracking-[0.2em] text-gold">{site.eyebrow}</p>
+      <p class="text-lg text-slate-500">Hi, I'm</p>
+      <h1 class="font-display text-5xl font-extrabold leading-tight text-ink md:text-6xl">
+        <span class="text-gold">{site.name}</span>
+      </h1>
+      <p class="mt-6 max-w-md text-lg text-slate-600">{site.heroTagline}</p>
+      <p class="mt-3 max-w-md text-slate-500">{site.heroIntro}</p>
+
+      <div class="mt-8 flex flex-wrap items-center gap-4">
+        <a href="#contact" class="inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5">
+          Let's Work Together <Icon name="arrow" class="h-4 w-4" />
+        </a>
+        <a href="#projects" class="inline-flex items-center gap-2 rounded-full border border-slate-300 px-6 py-3 text-sm font-semibold text-ink transition-colors hover:border-ink">
+          View My Work
+        </a>
+      </div>
+
+      <div class="mt-8 flex items-center gap-4">
+        {socials.map((s) => (
+          <a href={s.href} target="_blank" rel="noopener" aria-label={s.name} class="text-slate-400 transition-colors hover:text-gold">
+            <Icon name={s.name} class="h-5 w-5" />
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <!-- Right: portrait panel -->
+    <div class="relative mx-auto w-full max-w-sm lg:max-w-md">
+      <div class="relative aspect-[4/5] overflow-hidden rounded-3xl bg-gradient-to-br from-ink via-ink-soft to-slate-800 shadow-2xl">
+        <div class="absolute inset-0 flex items-center justify-center">
+          <span class="font-display text-8xl font-extrabold text-white/10">{site.initials}</span>
+        </div>
+        <!-- Replace this panel with your photo: put image in /public/profile.jpg and swap the div for:
+             <img src="/profile.jpg" alt={site.name} class="h-full w-full object-cover" /> -->
+        <div class="absolute bottom-0 left-0 right-0 h-28 bg-gradient-to-t from-black/40 to-transparent"></div>
+      </div>
+      <!-- Floating badge -->
+      <div class="absolute -bottom-5 left-6 flex items-center gap-3 rounded-2xl bg-white px-5 py-3 shadow-xl ring-1 ring-slate-100">
+        <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-gold/15 text-gold"><Icon name="briefcase" class="h-5 w-5" /></span>
+        <div>
+          <p class="font-display text-xl font-bold leading-none text-ink">{site.experience}</p>
+          <p class="text-xs text-slate-500">Experience</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

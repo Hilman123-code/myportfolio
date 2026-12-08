@@ -1,0 +1,66 @@
+---
+import { site } from "../data/portfolio";
+import Icon from "./Icon.astro";
+const info = [
+  { icon: "mail", label: "Email", value: site.email, href: `mailto:${site.email}` },
+  { icon: "phone", label: "Phone", value: site.phone, href: `tel:${site.phone}` },
+  { icon: "location", label: "Location", value: site.location, href: "#" },
+];
+const socials = [
+  { name: "github", href: site.socials.github },
+  { name: "linkedin", href: site.socials.linkedin },
+  { name: "twitter", href: site.socials.twitter },
+  { name: "instagram", href: site.socials.instagram },
+];
+---
+<section id="contact" class="bg-white">
+  <div class="mx-auto grid max-w-6xl gap-12 px-6 py-20 md:py-24 lg:grid-cols-2">
+    <div>
+      <p class="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-gold">Contact</p>
+      <h2 class="font-display text-3xl font-bold text-ink md:text-4xl">Get In Touch</h2>
+      <p class="mt-4 max-w-md text-slate-500">Have a question or want to work together? Feel free to reach out and I'll get back to you as soon as possible.</p>
+
+      <div class="mt-8 space-y-4">
+        {info.map((i) => (
+          <a href={i.href} class="flex items-center gap-4">
+            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-gold/10 text-gold"><Icon name={i.icon} class="h-5 w-5" /></span>
+            <div>
+              <p class="text-xs text-slate-400">{i.label}</p>
+              <p class="font-medium text-ink">{i.value}</p>
+            </div>
+          </a>
+        ))}
+      </div>
+
+      <div class="mt-8">
+        <p class="mb-3 text-sm font-semibold text-ink">Follow Me</p>
+        <div class="flex gap-3">
+          {socials.map((s) => (
+            <a href={s.href} aria-label={s.name} class="flex h-10 w-10 items-center justify-center rounded-full bg-slate-100 text-slate-500 transition-colors hover:bg-gold hover:text-white"><Icon name={s.name} class="h-5 w-5" /></a>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <!-- To make this form send email, sign up at formspree.io and put your form ID below -->
+    <form action="https://formspree.io/f/your-form-id" method="POST" class="rounded-3xl border border-slate-100 bg-slate-50 p-8 shadow-sm">
+      <div class="space-y-5">
+        <div>
+          <label class="mb-1.5 block text-sm font-medium text-ink" for="name">Name</label>
+          <input id="name" name="name" type="text" required placeholder="Your name" class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition-colors focus:border-gold" />
+        </div>
+        <div>
+          <label class="mb-1.5 block text-sm font-medium text-ink" for="email">Email</label>
+          <input id="email" name="email" type="email" required placeholder="your@email.com" class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition-colors focus:border-gold" />
+        </div>
+        <div>
+          <label class="mb-1.5 block text-sm font-medium text-ink" for="message">Message</label>
+          <textarea id="message" name="message" rows="4" required placeholder="Tell me about your project..." class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none transition-colors focus:border-gold"></textarea>
+        </div>
+        <button type="submit" class="flex w-full items-center justify-center gap-2 rounded-xl bg-ink px-6 py-3.5 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5">
+          Send Message <Icon name="arrow" class="h-4 w-4" />
+        </button>
+      </div>
+    </form>
+  </div>
+</section>
