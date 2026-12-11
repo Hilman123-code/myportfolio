@@ -3,15 +3,9 @@ import { site } from "../data/portfolio";
 import Icon from "./Icon.astro";
 const info = [
   { icon: "mail", label: "Email", value: site.email, href: `mailto:${site.email}` },
-  { icon: "phone", label: "Phone", value: site.phone, href: `tel:${site.phone}` },
   { icon: "location", label: "Location", value: site.location, href: "#" },
 ];
-const socials = [
-  { name: "github", href: site.socials.github },
-  { name: "linkedin", href: site.socials.linkedin },
-  { name: "twitter", href: site.socials.twitter },
-  { name: "instagram", href: site.socials.instagram },
-];
+const socials = Object.entries(site.socials).map(([name, href]) => ({ name, href }));
 ---
 <section id="contact" class="bg-white">
   <div class="mx-auto grid max-w-6xl gap-12 px-6 py-20 md:py-24 lg:grid-cols-2">

@@ -8,12 +8,7 @@ const links = [
   { label: "Projects", href: "#projects" },
   { label: "Contact", href: "#contact" },
 ];
-const socials = [
-  { name: "github", href: site.socials.github },
-  { name: "linkedin", href: site.socials.linkedin },
-  { name: "twitter", href: site.socials.twitter },
-  { name: "instagram", href: site.socials.instagram },
-];
+const socials = Object.entries(site.socials).map(([name, href]) => ({ name, href }));
 const year = new Date().getFullYear();
 ---
 <footer class="border-t border-slate-100 bg-white">

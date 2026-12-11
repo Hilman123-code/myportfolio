@@ -1,12 +1,7 @@
 ---
 import { site } from "../data/portfolio";
 import Icon from "./Icon.astro";
-const socials = [
-  { name: "github", href: site.socials.github },
-  { name: "linkedin", href: site.socials.linkedin },
-  { name: "twitter", href: site.socials.twitter },
-  { name: "instagram", href: site.socials.instagram },
-];
+const socials = Object.entries(site.socials).map(([name, href]) => ({ name, href }));
 ---
 <section id="home" class="relative overflow-hidden bg-white">
   <div class="pointer-events-none absolute -right-40 -top-40 h-96 w-96 rounded-full bg-gold/10 blur-3xl"></div>
