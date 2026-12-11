@@ -6,6 +6,7 @@ export const site = {
   name: "Muhammad Hilman Bin Mohd Amin",
   shortName: "Hilman Amin",
   initials: "HA",
+  photo: "/profile.jpg", // put your photo in /public/profile.jpg — leave "" to show initials instead
   role: "Electronic Engineer & Web Developer",
   eyebrow: "ELECTRONIC ENGINEER & WEB DEVELOPER",
   heroTagline: "I build modern web applications that turn ideas into real products.",

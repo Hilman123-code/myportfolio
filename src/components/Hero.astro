@@ -37,11 +37,13 @@ const socials = Object.entries(site.socials).map(([name, href]) => ({ name, href
     <!-- Right: portrait panel -->
     <div class="relative mx-auto w-full max-w-sm lg:max-w-md">
       <div class="relative aspect-[4/5] overflow-hidden rounded-3xl bg-gradient-to-br from-ink via-ink-soft to-slate-800 shadow-2xl">
-        <div class="absolute inset-0 flex items-center justify-center">
-          <span class="font-display text-8xl font-extrabold text-white/10">{site.initials}</span>
-        </div>
-        <!-- Replace this panel with your photo: put image in /public/profile.jpg and swap the div for:
-             <img src="/profile.jpg" alt={site.name} class="h-full w-full object-cover" /> -->
+        {site.photo ? (
+          <img src={site.photo} alt={site.name} class="h-full w-full object-cover" />
+        ) : (
+          <div class="absolute inset-0 flex items-center justify-center">
+            <span class="font-display text-8xl font-extrabold text-white/10">{site.initials}</span>
+          </div>
+        )}
         <div class="absolute bottom-0 left-0 right-0 h-28 bg-gradient-to-t from-black/40 to-transparent"></div>
       </div>
       <!-- Floating badge -->
