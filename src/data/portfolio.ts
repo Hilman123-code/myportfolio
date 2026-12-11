@@ -49,6 +49,45 @@ export const site = {
     { icon: "rocket", title: "Deliver", desc: "Test, deploy, and provide ongoing support." },
   ],
 
+  // Your journey — education → career. Newest last; set current:true for the "now" entry.
+  // image: drop a photo in /public/journey/ (e.g. /journey/psmza.jpg). Leave "" to show a placeholder.
+  // place + location fill the small caption bar on the photo.
+  journey: [
+    {
+      year: "2018 – 2021",
+      kind: "Education",
+      title: "Diploma in Information Technology",
+      org: "Sultan Mizan Zainal Abidin Polytechnic (PSMZA)",
+      current: false,
+      note: "Where the foundation in computing and IT began.",
+      image: "/journey/psmza.jpg",
+      place: "PSMZA",
+      location: "Dungun, Terengganu",
+    },
+    {
+      year: "2022 – 2026",
+      kind: "Degree",
+      title: "B. Electronic Engineering Technology (Communication & Computer), Hons.",
+      org: "UTHM Pagoh",
+      current: false,
+      note: "Final-year project: an RFID-based library management system for automated book tracking and enhanced security.",
+      image: "/journey/uthm.jpg",
+      place: "UTHM Pagoh",
+      location: "Jorak, Johor",
+    },
+    {
+      year: "2026 – Now",
+      kind: "Experience",
+      title: "Engineer",
+      org: "Peps-JV (M) Sdn Bhd",
+      current: true,
+      note: "Joined as an intern and stayed on full-time — now focused on development for smart-factory systems.",
+      image: "/journey/pepsjv.jpg",
+      place: "Peps-JV (M) Sdn Bhd",
+      location: "Batang Kali, Selangor",
+    },
+  ],
+
   // Add more real projects here anytime — just copy a block.
   projects: [
     {

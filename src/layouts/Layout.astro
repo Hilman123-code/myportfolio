@@ -39,7 +39,9 @@ const {
         { threshold: 0.15 }
       );
       const run = () =>
-        document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+        document
+          .querySelectorAll(".reveal, .journey-row")
+          .forEach((el) => io.observe(el));
       if (document.readyState !== "loading") run();
       else document.addEventListener("DOMContentLoaded", run);
     </script>
