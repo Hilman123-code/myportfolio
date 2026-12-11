@@ -1,23 +1,23 @@
 ---
 import { site } from "../data/portfolio";
-import Icon from "./Icon.astro";
 ---
-<section id="services" class="bg-slate-50">
-  <div class="mx-auto max-w-6xl px-6 py-20 md:py-24">
-    <p class="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-gold">Services</p>
-    <h2 class="font-display text-3xl font-bold text-ink md:text-4xl">What I Do</h2>
+<section id="services" class="border-b-[1.5px] border-ink">
+  <div class="flex items-end justify-between px-6 pb-8 pt-16 md:px-14 md:pb-10 md:pt-20">
+    <h2 class="reveal font-display text-4xl font-bold tracking-tight md:text-5xl">Services</h2>
+    <div class="reveal font-display text-sm font-semibold text-orange">(02) — WHAT I OFFER</div>
+  </div>
 
-    <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-      {site.services.map((s) => (
-        <div class="group rounded-2xl border border-slate-100 bg-white p-7 shadow-sm transition-all hover:-translate-y-1 hover:shadow-xl">
-          <span class="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-gold/10 text-gold transition-colors group-hover:bg-gold group-hover:text-white">
-            <Icon name={s.icon} class="h-6 w-6" />
-          </span>
-          <h3 class="font-display text-lg font-bold text-ink">{s.title}</h3>
-          <p class="mt-2 text-sm leading-relaxed text-slate-500">{s.desc}</p>
-          <span class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-gold">Learn More <Icon name="arrow" class="h-3.5 w-3.5" /></span>
-        </div>
-      ))}
-    </div>
+  <div>
+    {site.services.map((s, i) => (
+      <a
+        href="#contact"
+        class="group flex items-center gap-6 border-t-[1.5px] border-hair px-6 py-7 transition-colors hover:bg-orange hover:text-white md:gap-10 md:px-14 md:py-8"
+      >
+        <div class="w-9 shrink-0 font-display text-base md:text-lg">0{i + 1}</div>
+        <div class="flex-1 font-display text-2xl font-semibold tracking-tight md:text-[38px]">{s.title}</div>
+        <div class="hidden max-w-xs text-sm text-[#3a382f] group-hover:text-[#ffe3d8] md:block">{s.desc}</div>
+        <div class="text-2xl transition-transform group-hover:translate-x-1 md:text-3xl">→</div>
+      </a>
+    ))}
   </div>
 </section>

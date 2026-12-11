@@ -1,33 +1,23 @@
 ---
-import { site } from "../data/portfolio";
-import Icon from "./Icon.astro";
-const info = [
-  { icon: "location", label: "Location", value: site.location },
-  { icon: "briefcase", label: "Experience", value: site.experience },
-  { icon: "mail", label: "Email", value: site.email },
-];
 ---
-<section id="about" class="bg-ink text-white">
-  <div class="mx-auto grid max-w-6xl gap-12 px-6 py-20 md:py-24 lg:grid-cols-2">
-    <div>
-      <p class="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-gold">About Me</p>
-      <h2 class="font-display text-3xl font-bold leading-tight md:text-4xl">Turning Ideas<br />Into Digital Products</h2>
-      <p class="mt-6 max-w-lg leading-relaxed text-slate-300">{site.about}</p>
-      <a href="#contact" class="mt-8 inline-flex items-center gap-2 rounded-full border border-white/20 px-6 py-3 text-sm font-semibold text-white transition-colors hover:border-gold hover:text-gold">
-        More About Me <Icon name="arrow" class="h-4 w-4" />
-      </a>
-    </div>
+<section id="about" class="border-b-[1.5px] border-ink">
+  <div class="flex items-end justify-between px-6 pb-8 pt-16 md:px-14 md:pb-10 md:pt-20">
+    <h2 class="reveal font-display text-4xl font-bold tracking-tight md:text-5xl">What I do</h2>
+    <div class="reveal font-display text-sm font-semibold text-orange">(01) — STUDIO</div>
+  </div>
 
-    <div class="flex flex-col justify-center gap-5">
-      {info.map((i) => (
-        <div class="flex items-center gap-4 rounded-2xl border border-ink-line bg-ink-soft p-5">
-          <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-gold/15 text-gold"><Icon name={i.icon} class="h-6 w-6" /></span>
-          <div>
-            <p class="text-sm text-slate-400">{i.label}</p>
-            <p class="font-semibold text-white">{i.value}</p>
-          </div>
-        </div>
-      ))}
+  <div class="grid gap-10 px-6 pb-16 md:grid-cols-2 md:gap-20 md:px-14 md:pb-20">
+    <p class="reveal text-2xl font-medium leading-snug md:text-[26px]">
+      I build modern web applications that turn ideas into real products —
+      <span class="text-orange">designed, built, and deployed</span> on real infrastructure.
+    </p>
+    <div class="reveal" style="transition-delay:120ms">
+      <div class="mb-3 font-display text-[11px] uppercase tracking-wider text-mut">Approach</div>
+      <p class="text-[15px] leading-relaxed text-[#3a382f]">
+        An engineer's eye for how things work, paired with a designer's care for how they look and feel.
+        From a rough concept to a live site on a VPS with automatic HTTPS — I handle the whole path,
+        and I'm sharpening my craft by building things people actually use.
+      </p>
     </div>
   </div>
 </section>
